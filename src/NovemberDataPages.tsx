@@ -66,6 +66,10 @@ export function NovemberBacklinks(){
  <ReportHeadline figure={`+${added.length}`} period="DataForSEO · 31 October to 24 November 2026"
    title="Newly detected backlinks to the homepage"
    detail={`${newlyReturnedDomains.length} websites appeared for the first time in this comparison. One existing site linked from a different page. The index stopped showing ${absent.length} older links, leaving a net gain of ${november.linkOccurrences-october.linkOccurrences} links (${october.linkOccurrences} to ${november.linkOccurrences}).`}/>
+ <section className="backlink-plan">
+   <h2>How we’ll manage backlink quality</h2>
+   <p>We’ve identified some low-quality backlinks pointing to your website and will monitor these monthly, investigate their origin and take action where necessary, while focusing on building high-quality, relevant backlinks to strengthen your Google rankings.</p>
+ </section>
  <BacklinkReview/>
  <Section title="Where did the new links come from?" description="Each page below linked once to the Wellbourne homepage. First seen is when DataForSEO found the link. The publication date may be earlier.">
    <Note tone="amber">Five pages advertise link building. The other three are a domain report, a shared link and a tool promotion. None is a confirmed editorial recommendation. These records do not show that the clinic paid for links.</Note>
