@@ -39,3 +39,68 @@ test('report snapshot keeps source limitations and does not include authenticati
  assert(data.backlinks.previousMonth===null);assert(data.sources.some(s=>s.id==='october-refresh'));
  const raw=JSON.stringify(data);assert(!/GOCSPX-|refresh_token|client_secret|sessionSecret/.test(raw));
 });
+
+test('November month-end aggregates reconcile to complete daily series',()=>{
+ const nov=JSON.parse(readFileSync(new URL('../src/data/november.json',import.meta.url),'utf8'));
+ assert.equal(nov.periodEnd,'2026-11-30');
+ assert.equal(nov.comparisonEnd,'2026-10-31');
+ for(const month of ['oct','nov']){
+  assert.equal(nov[month].daily.length,month==='oct'?31:30);
+  assert.equal(nov[month].clicks,nov[month].daily.reduce((sum,row)=>sum+row.clicks,0));
+  assert.equal(nov[month].impressions,nov[month].daily.reduce((sum,row)=>sum+row.impressions,0));
+  assert.equal(nov[month].sessions,nov[month].daily.reduce((sum,row)=>sum+row.sessions,0));
+  assert(nov[month].pageOneAppearances<=nov[month].impressions);
+ }
+ assert.equal(nov.nov.clicks,823);assert.equal(nov.oct.clicks,637);
+ assert.equal(nov.nov.pageOneQueries,576);assert.equal(nov.oct.pageOneQueries,352);
+});
+
+test('November detail pages retain compatible dates and distinct enquiry measures',()=>{
+ const d=JSON.parse(readFileSync(new URL('../src/data/novemberDetails.json',import.meta.url),'utf8'));
+ assert.equal(d.gscPeriod,'2026-11-01/2026-11-30');
+ assert.equal(d.gscComparison,'2026-10-01/2026-10-31');
+ assert.equal(d.gbpPeriod,'2026-11-01/2026-11-30');
+ assert.equal(d.gbpComparison,'2026-10-01/2026-10-31');
+ assert(d.ukSearch.nov.clicks<=823);
+ assert.equal(d.enquiryEvents.generate_lead,3);
+ assert.equal(d.enquiryEvents.live_chat_started,21);
+ assert.equal(d.enquiryEvents.phone_click,22);
+ assert.match(d.eventMethod,/exactly production/);
+ assert.equal(d.referrals.sessions,d.referrals.sources.reduce((sum,row)=>sum+row.sessions,0));
+ assert(d.pages.every(row=>row.previousClicks==null||row.previousClicks>=0));
+});
+
+test('November AI movement reconciles across the same 66 discovery pairs',()=>{
+ const ai=JSON.parse(readFileSync(new URL('../src/data/novemberAI.json',import.meta.url),'utf8'));
+ assert.equal(ai.attemptedPairs,75);assert.equal(ai.usablePairs,75);
+ const rows=ai.questions.filter(q=>q.cohort==='non_branded').flatMap(q=>q.pairs);
+ assert.equal(rows.length,66);assert(rows.every(p=>p.comparable));
+ const count=(month,key)=>rows.filter(p=>p[month][key]===true).length;
+ assert.equal(ai.nonBranded.octoberNamed,count('october','named'));
+ assert.equal(ai.nonBranded.novemberNamed,count('november','named'));
+ assert.equal(ai.nonBranded.octoberLinked,count('october','linked'));
+ assert.equal(ai.nonBranded.novemberLinked,count('november','linked'));
+ for(const [key,movement] of [['named','namedMovement'],['linked','linkedMovement']]){
+  assert.equal(rows.filter(p=>p[movement]==='gained').length,ai.nonBranded[`${key}Gains`]);
+  assert.equal(rows.filter(p=>p[movement]==='lost').length,ai.nonBranded[`${key}Losses`]);
+ }
+ assert.equal(ai.nonBranded.novemberNamed-ai.nonBranded.octoberNamed,ai.nonBranded.namedGains-ai.nonBranded.namedLosses);
+ assert.equal(ai.nonBranded.novemberLinked-ai.nonBranded.octoberLinked,ai.nonBranded.linkedGains-ai.nonBranded.linkedLosses);
+});
+
+// Protect the distinction between the client email, API actions and measured website visits.
+test('Business Profile totals and client email reconcile without inventing October email counts',()=>{
+ const d=JSON.parse(readFileSync(new URL('../src/data/novemberDetails.json',import.meta.url),'utf8'));
+ for(const key of ['oct','nov']){
+  const b=d.businessProfile[key];
+  assert.equal(b.PROFILE_VIEWS,b.BUSINESS_IMPRESSIONS_MOBILE_SEARCH+b.BUSINESS_IMPRESSIONS_DESKTOP_SEARCH+b.BUSINESS_IMPRESSIONS_MOBILE_MAPS+b.BUSINESS_IMPRESSIONS_DESKTOP_MAPS);
+ }
+ const e=d.clientEmail,b=d.businessProfile.nov;
+ assert.equal(e.interactions,e.calls+e.websiteVisits+e.directions+e.chatClicks);
+ assert.equal(e.calls,b.CALL_CLICKS);assert.equal(e.websiteVisits,b.WEBSITE_CLICKS);assert.equal(e.directions,b.BUSINESS_DIRECTION_REQUESTS);
+ assert.equal(e.profileViews,b.PROFILE_VIEWS);
+ assert.equal(d.businessProfile.oct.WEBSITE_CLICKS,207);
+ assert.equal(d.businessProfile.oct.CALL_CLICKS,43);
+ assert.match(d.eventMethod,/October comparison is withheld/);
+ assert(!('octoberInteractions' in e));
+});

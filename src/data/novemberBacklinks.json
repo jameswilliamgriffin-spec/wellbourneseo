@@ -1,0 +1,29 @@
+{
+  "source": "DataForSEO Backlinks live index",
+  "octoberDate": "2026-10-31",
+  "novemberDate": "2026-11-24",
+  "scope": "Root domain plus subdomains; direct external links only; internal subdomain and indirect links excluded; vendor live means present at last crawl.",
+  "october": {
+    "referringMainDomains": 46,
+    "referringDomains": 48,
+    "linkOccurrences": 59
+  },
+  "november": {
+    "referringMainDomains": 52,
+    "referringDomains": 54,
+    "linkOccurrences": 64
+  },
+  "newlyReturnedDomains": [
+    "lorentius.com",
+    "merrigoldfinance.com",
+    "newsmarketing.cyou",
+    "otorented.com",
+    "quero.party",
+    "topentreno.com",
+    "websquemolan.com"
+  ],
+  "noLongerReturnedDomains": [
+    "namesbluff.com"
+  ],
+  "caveat": "A newly returned vendor-index domain is not a verified new or earned link. An absent domain is not proof of removal. Review source quality and live links before any action."
+}

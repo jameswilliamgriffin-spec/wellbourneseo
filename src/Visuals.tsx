@@ -3,8 +3,8 @@ import { report, num, metricFormat, monthLabel, type Metric, type MonthPoint } f
 import { Delta } from './components';
 
 /** The same measured observations drive the graphic, readout and accessible table. */
-export function EvidenceChart({ points, metric, compare = false, scope = 'all' }: {
-  points: MonthPoint[]; metric: Metric; compare?: boolean; scope?: 'all' | 'uk';
+export function EvidenceChart({ points, metric, compare = false, scope = 'all', partialMonth, partialThrough }: {
+  points: MonthPoint[]; metric: Metric; compare?: boolean; scope?: 'all' | 'uk'; partialMonth?: string; partialThrough?: string;
 }) {
   const id = useId().replaceAll(':', '');
   const element = useRef<HTMLDivElement>(null);
@@ -34,7 +34,7 @@ export function EvidenceChart({ points, metric, compare = false, scope = 'all' }
   };
   const segments: { point: MonthPoint; index: number }[][] = [];
   points.forEach((point, i) => {
-    if (point[metric] == null) return;
+    if (point[metric] == null || point.month===partialMonth) return;
     if (!i || points[i - 1][metric] == null || !consecutive(points[i - 1].month, point.month)) segments.push([]);
     segments.at(-1)!.push({ point, index: i });
   });
@@ -48,7 +48,7 @@ export function EvidenceChart({ points, metric, compare = false, scope = 'all' }
   const scopeLabel = metric === 'sessions' ? 'Google organic sessions · all countries' : `Google web · ${scope === 'uk' ? 'United Kingdom' : 'all countries'}`;
   return <figure className={`evidence-chart ${compare ? 'comparison-chart' : ''}`}>
     <figcaption className="plot-period">{monthLabel(points[0].month)}–{monthLabel(points.at(-1)!.month)} · monthly observations</figcaption>
-    <div className="plot-reading" aria-live="polite"><span>{monthLabel(item.month)}{item.month === report.meta.month ? ' · provisional' : ''}</span><strong>{metricFormat(item[metric], metric)}</strong><small>{scopeLabel}{metric === 'position' ? ' · lower is better' : metric === 'ctr' ? ' · clicks ÷ appearances' : ''}</small></div>
+    <div className="plot-reading" aria-live="polite"><span>{monthLabel(item.month)}{item.month===partialMonth?` · 1–${partialThrough?.slice(-2)} November only`:item.month === report.meta.month ? ' · provisional' : ''}</span><strong>{metricFormat(item[metric], metric)}</strong><small>{scopeLabel}{metric === 'position' ? ' · lower is better' : metric === 'ctr' ? ' · clicks ÷ appearances' : ''}</small></div>
     <div ref={element} className="plot-area" tabIndex={0} role="group" aria-label="Explore chart. Use left and right arrows, Home or End to select a month." onKeyDown={keyboard} onPointerMove={e => {
       if (e.pointerType === 'touch') return;
       const r = e.currentTarget.getBoundingClientRect();
@@ -59,13 +59,13 @@ export function EvidenceChart({ points, metric, compare = false, scope = 'all' }
         {[0, .25, .5, .75, 1].map(t => <g key={t}><line x1={L} x2={w - R} y1={y(max * t)} y2={y(max * t)} className="plot-grid"/><text x={L - 12} y={y(max * t) + 5} textAnchor="end" className="plot-label">{metric === 'ctr' ? `${(max * t * 100).toFixed(1)}%` : max > 10000 ? `${Math.round(max * t / 1000)}k` : num(max * t, metric === 'position' ? 1 : 0)}</text></g>)}
         {compare ? points.map((p, i) => p[metric] != null && <g key={p.month}><rect x={x(i) - barWidth / 2} y={y(max)} width={barWidth} height={h - B - y(max)} fill={`url(#${id}-hatch)`} rx="10"/><rect x={x(i) - barWidth / 2} y={y(p[metric]!)} width={barWidth} height={h - B - y(p[metric]!)} className={`plot-bar ${i === points.length - 1 ? 'latest' : ''}`} rx="10"/><text x={x(i)} y={y(p[metric]!) - 12} textAnchor="middle" className="plot-label plot-number">{metricFormat(p[metric], metric)}</text></g>) : <>
           {segments.map((segment, i) => { const line = segment.map(p => `${x(p.index)},${y(p.point[metric]!)}`).join(' '); return <g key={i}><polygon points={`${x(segment[0].index)},${h - B} ${line} ${x(segment.at(-1)!.index)},${h - B}`} fill={`url(#${id})`}/><polyline points={line} className="plot-line"/></g>; })}
-          <line x1={x(index)} x2={x(index)} y1={T} y2={h - B} className="plot-guide"/>{points.map((p, i) => p[metric] != null && <circle key={p.month} cx={x(i)} cy={y(p[metric]!)} r={i === index ? 6 : 3} className={`plot-dot ${i === index ? 'active' : ''}`}/>)}
+          {partialMonth&&points.length>1&&points.at(-1)?.month===partialMonth&&points.at(-2)?.[metric]!=null&&<line x1={x(points.length-2)} y1={y(points.at(-2)![metric]!)} x2={x(points.length-1)} y2={y(points.at(-1)![metric]!)} className="plot-line plot-line-partial"/>}<line x1={x(index)} x2={x(index)} y1={T} y2={h - B} className="plot-guide"/>{points.map((p, i) => p[metric] != null && <circle key={p.month} cx={x(i)} cy={y(p[metric]!)} r={i === index ? 6 : 3} className={`plot-dot ${i === index ? 'active' : ''}`}/>)}
         </>}
         {points.map((p, i) => (compare || i % labelEvery === 0 || i === points.length - 1) && <text key={p.month} x={x(i)} y={h - 12} textAnchor="middle" className="plot-label">{monthLabel(p.month, true)}</text>)}
       </svg>
     </div>
     <div className="plot-months" aria-label="Choose a month">{points.map((p, i) => <button key={p.month} onClick={() => setActive(i)} aria-pressed={index === i} aria-label={`${monthLabel(p.month)}: ${p[metric] == null ? 'unavailable' : metricFormat(p[metric], metric)}`}>{monthLabel(p.month, true)}</button>)}</div>
-    <details className="plot-table"><summary>View the data table</summary><div className="table-scroll"><table><caption className="sr-only">{scopeLabel}: {metric}</caption><thead><tr><th>Month</th><th>Value</th><th>Coverage</th></tr></thead><tbody>{points.map(p => <tr key={p.month}><th>{monthLabel(p.month)}</th><td>{p[metric] == null ? 'Unavailable' : metricFormat(p[metric], metric)}</td><td>{p[metric] == null ? 'No compatible observation' : p.month === report.meta.month ? 'Calendar month · provisional' : 'Calendar month'}</td></tr>)}</tbody></table></div></details>
+    <details className="plot-table"><summary>View the data table</summary><div className="table-scroll"><table><caption className="sr-only">{scopeLabel}: {metric}</caption><thead><tr><th>Month</th><th>Value</th><th>Coverage</th></tr></thead><tbody>{points.map(p => <tr key={p.month}><th>{monthLabel(p.month)}</th><td>{p[metric] == null ? 'Unavailable' : metricFormat(p[metric], metric)}</td><td>{p[metric] == null ? 'No compatible observation' : p.month===partialMonth?`Partial month · 1–${partialThrough?.slice(-2)} November`:p.month === report.meta.month ? 'Calendar month · provisional' : 'Calendar month'}</td></tr>)}</tbody></table></div></details>
   </figure>;
 }
 

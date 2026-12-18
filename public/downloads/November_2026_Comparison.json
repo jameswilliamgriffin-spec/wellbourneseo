@@ -1,0 +1,85 @@
+{
+  "asOf": "2026-12-07",
+  "periods": {
+    "november": "2026-11-01/2026-11-30",
+    "october": "2026-10-01/2026-10-31"
+  },
+  "websiteSearch": {
+    "oct": {
+      "clicks": 637,
+      "impressions": 145898,
+      "ctr": 0.004366063962494345,
+      "position": 16.148014366201046,
+      "sessions": 571,
+      "pageOneQueries": 352,
+      "pageOneAppearances": 19149,
+      "days": 31
+    },
+    "nov": {
+      "clicks": 823,
+      "impressions": 209717,
+      "ctr": 0.003924336129164541,
+      "position": 16.187953289432905,
+      "sessions": 400,
+      "pageOneQueries": 576,
+      "pageOneAppearances": 35447,
+      "days": 30
+    }
+  },
+  "businessProfile": {
+    "oct": {
+      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 262,
+      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 1188,
+      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 208,
+      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 84,
+      "WEBSITE_CLICKS": 207,
+      "CALL_CLICKS": 43,
+      "BUSINESS_DIRECTION_REQUESTS": 44,
+      "PROFILE_VIEWS": 1742,
+      "MEASURED_ACTIONS": 294
+    },
+    "nov": {
+      "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH": 276,
+      "BUSINESS_IMPRESSIONS_MOBILE_SEARCH": 1310,
+      "BUSINESS_IMPRESSIONS_DESKTOP_MAPS": 35,
+      "BUSINESS_IMPRESSIONS_MOBILE_MAPS": 79,
+      "WEBSITE_CLICKS": 165,
+      "CALL_CLICKS": 40,
+      "BUSINESS_DIRECTION_REQUESTS": 52,
+      "PROFILE_VIEWS": 1700,
+      "MEASURED_ACTIONS": 257
+    }
+  },
+  "clientEmail": {
+    "source": "Client-supplied Google Business Profile November 2026 performance email photograph, received 7 December",
+    "interactions": 264,
+    "calls": 40,
+    "chatClicks": 7,
+    "directions": 52,
+    "websiteVisits": 165,
+    "profileViews": 1700,
+    "searches": 101,
+    "reportedChanges": {
+      "calls": "\u22126%",
+      "chatClicks": "\u221241%",
+      "directions": "+18%",
+      "websiteVisits": "\u221220%",
+      "profileViews": "\u22122%",
+      "searches": "+80%"
+    },
+    "note": "Email figures and displayed changes are transcribed from the supplied image. No exact October counts are inferred from rounded email percentages. Chat clicks and searches are email-only in this report; the daily API extraction covers seven metrics."
+  },
+  "enquiryEventsNovember": {
+    "live_chat_open": 27,
+    "phone_click": 22,
+    "live_chat_started": 21,
+    "whatsapp_click": 6,
+    "email_click": 4,
+    "callback_cta_click": 3,
+    "generate_lead": 3
+  },
+  "limitations": [
+    "Complete calendar months: 1\u201330 November versus 1\u201331 October. Retrieved 7 December. Daily averages account for the different month lengths. Search Console uses final web data and Pacific reporting dates; Analytics uses Etc/GMT and the clinic stream. Query rows are privacy filtered; Page 1 figures are an indicative returned-query cohort. Analytics remains subject to processing and measurement limits.",
+    "GA4 clinic stream 9792819455; customEvent:test_run_id exactly production; canonical event allowlist. November raw, marked and filtered counts reconcile. Counts are interactions, not unique people or qualified enquiries. October comparison is withheld: tracking was introduced and tested during October, and its custom-dimension report carries an incomplete-data warning."
+  ]
+}
