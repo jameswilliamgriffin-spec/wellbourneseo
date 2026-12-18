@@ -25,5 +25,75 @@
   "noLongerReturnedDomains": [
     "namesbluff.com"
   ],
-  "caveat": "A newly returned vendor-index domain is not a verified new or earned link. An absent domain is not proof of removal. Review source quality and live links before any action."
+  "caveat": "A newly returned vendor-index domain is not a verified new or earned link. An absent domain is not proof of removal. Review source quality and live links before any action.",
+  "added": [
+    {
+      "url": "https://www.merrigoldfinance.com/all/2910/1.html",
+      "domain": "merrigoldfinance.com",
+      "firstSeen": "2026-11-18",
+      "sourceType": "Link-building advert"
+    },
+    {
+      "url": "https://lorentius.com/all/2910/1.html",
+      "domain": "lorentius.com",
+      "firstSeen": "2026-11-15",
+      "sourceType": "Link-building advert"
+    },
+    {
+      "url": "https://topentreno.com/all/2910/1.html",
+      "domain": "topentreno.com",
+      "firstSeen": "2026-11-13",
+      "sourceType": "Link-building advert"
+    },
+    {
+      "url": "https://otorented.com/all/691/1.html",
+      "domain": "otorented.com",
+      "firstSeen": "2026-11-10",
+      "sourceType": "Link-building advert"
+    },
+    {
+      "url": "https://quero.party/report/12959",
+      "domain": "quero.party",
+      "firstSeen": "2026-11-04",
+      "sourceType": "Domain report"
+    },
+    {
+      "url": "https://websquemolan.com/all/2910/1.html",
+      "domain": "websquemolan.com",
+      "firstSeen": "2026-11-03",
+      "sourceType": "Link-building advert"
+    },
+    {
+      "url": "https://urls-shortener.eu/share/12959",
+      "domain": "urls-shortener.eu",
+      "firstSeen": "2026-11-02",
+      "sourceType": "Shared link"
+    },
+    {
+      "url": "https://newsmarketing.cyou/all/134/16/",
+      "domain": "newsmarketing.cyou",
+      "firstSeen": "2026-11-01",
+      "sourceType": "Pinterest tool promotion"
+    }
+  ],
+  "absent": [
+    {
+      "url": "https://urls-shortener.eu/share/12958",
+      "domain": "urls-shortener.eu",
+      "firstSeen": "2026-02-24",
+      "sourceType": "Shared link"
+    },
+    {
+      "url": "https://namesbluff.com/the-importance-of-professional-support-in-alcohol-detoxification/",
+      "domain": "namesbluff.com",
+      "firstSeen": "2025-10-02",
+      "sourceType": "Alcohol detox article"
+    },
+    {
+      "url": "https://bye.fyi/report/453394",
+      "domain": "bye.fyi",
+      "firstSeen": "2024-10-29",
+      "sourceType": "Domain report"
+    }
+  ]
 }
