@@ -159,3 +159,31 @@ body{background:var(--paper);color:var(--ink);transition:background-color .22s,c
 .source-address{user-select:all}
 .absent-links summary{cursor:pointer;font-weight:700;padding:12px 0}
 @media(max-width:760px){.link-sources li{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px}}
+
+.link-review{margin:32px 0;color:var(--ink)}
+.link-review h2{font-size:clamp(28px,3vw,42px);margin:0 0 10px}
+.link-review p{line-height:1.5;margin:10px 0;color:var(--muted)}
+.review-tools,.review-filters{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0}
+.review-tools input[type=search],.link-review button{background:var(--surface);color:var(--ink);padding:12px 16px;border:1px solid var(--line);border-radius:14px;font:inherit}
+.review-tools input[type=search]{flex:1 1 300px;min-width:0}
+.review-tools label{display:flex;align-items:center;gap:8px;padding:8px 0}
+.review-tools input[type=checkbox]{width:18px;height:18px;accent-color:#176549}
+.link-review button{cursor:pointer}
+.review-filters button b{margin-left:8px}
+.review-filters button[aria-pressed=true]{background:#103b30;color:#d9ef69;border-color:#769689}
+.review-help{margin:18px 0;padding:16px 20px;background:var(--surface-2);border-radius:14px}
+.review-help summary{cursor:pointer;font-weight:700}
+.review-help a{text-decoration:underline}
+.review-list{list-style:none;padding:0;margin:12px 0;max-height:650px;overflow:auto;border:1px solid var(--line);background:var(--surface);border-radius:18px}
+.review-list:empty{display:none}
+.review-list li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;padding:20px;overflow-wrap:anywhere;break-inside:avoid}
+.review-list li+li{border-top:1px solid var(--line)}
+.review-list strong{font-size:17px}
+.review-list span{display:block;margin-top:6px;font-size:14px;line-height:1.4}
+.review-list .source-address,.review-list .review-date{color:var(--muted)}
+.review-rating{display:inline-block;padding:5px 11px;border-radius:20px;background:#fff0d2;color:#764606;font-size:13px}
+.review-rating[data-rating=Good]{color:#14563b;background:#dbf0df}
+.review-rating[data-rating=Bad]{color:#882a1e;background:#ffe1d9}
+.review-list p{font-size:15px;margin-bottom:0}
+@media(max-width:760px){.review-list li{grid-template-columns:minmax(0,1fr);gap:12px;padding:15px}.review-filters{display:grid;grid-template-columns:1fr 1fr;gap:7px}.review-filters button{padding:12px 3px;font-size:14px}}
+@media print{.review-list{max-height:none;overflow:visible}.review-tools,.review-filters{display:none}}

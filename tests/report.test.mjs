@@ -104,3 +104,13 @@ test('Business Profile totals and client email reconcile without inventing Octob
  assert.match(d.eventMethod,/October comparison is withheld/);
  assert(!('octoberInteractions' in e));
 });
+
+test('November quality list accounts for each source page and link occurrence',()=>{
+ const load=name=>JSON.parse(readFileSync(new URL('../src/data/'+name+'.json',import.meta.url),'utf8'));
+ const links=load('novemberLinkReview'), snapshot=load('novemberBacklinks');
+ assert.equal(new Set(links.map(row=>row.url)).size,59);
+ assert.equal(links.reduce((total,row)=>total+row.count,0),snapshot.november.linkOccurrences);
+ assert(links.every(row=>['Good','Bad','Needs review'].includes(row.rating)&&row.reason&&row.count>0));
+ assert(snapshot.added.every(row=>links.some(link=>link.url===row.url)));
+ assert(snapshot.absent.every(row=>!links.some(link=>link.url===row.url)));
+});
